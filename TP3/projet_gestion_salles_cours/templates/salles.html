@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Gestion des Salles</title></head>
+<body>
+    <h1>Liste des Salles</h1>
+    <ul>
+        {% for salle in salles %}
+            <li>
+                <strong>{{ salle.code }}</strong> -
+                Bâtiment {{ salle.batiment }} -
+                Capacité : {{ salle.capacite }} places -
+                Statut : {{ "Disponible" if salle.disponible else "Occupée" }}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
