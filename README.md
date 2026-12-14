@@ -16,6 +16,7 @@ Il couvre trois frameworks web : **Django** (TP2), **Flask** (TP3) et **FastAPI*
 │       ├── gestion/                # Application de gestion universitaire
 │       └── universite/             # Configuration du projet Django
 ├── TP3/
+    ├── TP 3 Framework Python.pdf
 │   └── projet_gestion_salles_cours/  # Application Flask + Flask-RESTful
 │       ├── run.py
 │       ├── requirements.txt
