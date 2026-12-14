@@ -1,7 +1,7 @@
 # Framework bases sur Python
 
 Projet regroupant les travaux pratiques du cours **Frameworks bases sur Python**.
-Il couvre deux frameworks web majeurs : **Django** (TP2) et **Flask** (TP3), avec les enonces et rapports (TP1, TP2, TP3).
+Il couvre trois frameworks web : **Django** (TP2), **Flask** (TP3) et **FastAPI** (TP4), avec les enonces et rapports (TP1, TP2, TP3, TP4).
 
 ## Structure du depot
 
@@ -15,12 +15,15 @@ Il couvre deux frameworks web majeurs : **Django** (TP2) et **Flask** (TP3), ave
 │       ├── manage.py
 │       ├── gestion/                # Application de gestion universitaire
 │       └── universite/             # Configuration du projet Django
-└── TP3/
+├── TP3/
 │   └── projet_gestion_salles_cours/  # Application Flask + Flask-RESTful
 │       ├── run.py
 │       ├── requirements.txt
 │       ├── app/
 │       └── templates/
+└── TP4/
+    ├── TP 4 Framework Python.pdf
+    └── main.py                       # API FastAPI
 ```
 
 > Les dossiers `venv/` et la base locale `db.sqlite3` ne sont pas versionnes (voir `.gitignore`).
@@ -89,8 +92,49 @@ python run.py
 - Interface web : http://127.0.0.1:5000/salles
 - API : http://127.0.0.1:5000/api/salles
 
+## TP4 - Gestion des notes (FastAPI)
+
+API REST de gestion des etudiants, modules et notes, construite avec **FastAPI** et validee par **Pydantic**.
+
+- Donnees en memoire (dictionnaires `db_etudiants`, `db_modules`, liste `db_notes`).
+- Documentation interactive generee automatiquement (Swagger / ReDoc).
+
+### Endpoints
+
+| Methode | Endpoint                      | Description                         |
+|---------|-------------------------------|-------------------------------------|
+| POST    | `/etudiants/`                 | Creer un etudiant                   |
+| GET     | `/etudiants/`                 | Lister les etudiants                |
+| GET     | `/etudiants/{etudiant_id}/notes` | Lister les notes d'un etudiant  |
+| POST    | `/modules/`                   | Creer un module                     |
+| GET     | `/modules/`                   | Lister les modules                  |
+| POST    | `/notes/`                     | Ajouter une note (0 a 20)           |
+
+Exemple de creation d'un etudiant :
+
+```bash
+curl -X POST http://127.0.0.1:8000/etudiants/ ^
+  -H "Content-Type: application/json" ^
+  -d "{\"id\": 1, \"nom\": \"Dupont\", \"prenom\": \"Marie\"}"
+```
+
+### Lancer le projet
+
+```bash
+cd TP4
+python -m venv venv
+venv\Scripts\activate        # Windows
+pip install fastapi uvicorn
+uvicorn main:app --reload
+```
+
+- API : http://127.0.0.1:8000
+- Documentation Swagger : http://127.0.0.1:8000/docs
+- Documentation ReDoc : http://127.0.0.1:8000/redoc
+
 ## Prerequis
 
 - Python 3.x
 - Django (TP2)
 - Flask et Flask-RESTful (TP3)
+- FastAPI, Uvicorn et Pydantic (TP4)
